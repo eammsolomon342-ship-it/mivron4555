@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "chat.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/chat.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/chat.js",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/chat",
+      "dest": "chat.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/chat.html"
+    }
+  ]
+}
